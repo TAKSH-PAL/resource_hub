@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to use specified color palette */
+  --background: #ffffff;
+  /* Updated foreground colors to white for better contrast */
+  --foreground: #ffffff;
+  --card: rgba(255, 255, 255, 0.9);
+  --card-foreground: #ffffff;
+  --popover: rgba(255, 255, 255, 0.95);
+  --popover-foreground: #ffffff;
+  --primary: #686c49;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.8);
+  --secondary-foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.6);
+  --muted-foreground: #ffffff;
+  --accent: #686c49;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4d4d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(104, 108, 73, 0.2);
+  --input: rgba(255, 255, 255, 0.8);
+  --ring: rgba(104, 108, 73, 0.5);
+  --chart-1: #6366f1;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #f472b6;
+  --chart-5: #6ee7b7;
+  --radius: 0.75rem;
+  --sidebar: rgba(255, 255, 255, 0.7);
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #686c49;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(104, 108, 73, 0.2);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(104, 108, 73, 0.2);
+  --sidebar-ring: rgba(104, 108, 73, 0.5);
+  /* Updated glassmorphism variables for new color scheme */
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(104, 108, 73, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(104, 108, 73, 0.1);
+}
+
+.dark {
+  /* Updated dark mode to use #202117 as primary background */
+  --background: #202117;
+  /* Updated all foreground colors to white for better readability */
+  --foreground: #ffffff;
+  --card: rgba(32, 33, 23, 0.9);
+  --card-foreground: #ffffff;
+  --popover: rgba(32, 33, 23, 0.95);
+  --popover-foreground: #ffffff;
+  --primary: #686c49;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(32, 33, 23, 0.8);
+  --secondary-foreground: #ffffff;
+  --muted: rgba(32, 33, 23, 0.6);
+  --muted-foreground: #ffffff;
+  --accent: #686c49;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4d4d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(104, 108, 73, 0.2);
+  --input: rgba(32, 33, 23, 0.8);
+  --ring: rgba(104, 108, 73, 0.5);
+  --chart-1: #6366f1;
+  --chart-2: #34d399;
+  --chart-3: #fbbf24;
+  --chart-4: #f472b6;
+  --chart-5: #6ee7b7;
+  --sidebar: rgba(32, 33, 23, 0.8);
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #686c49;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(104, 108, 73, 0.2);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(104, 108, 73, 0.2);
+  --sidebar-ring: rgba(104, 108, 73, 0.5);
+  /* Updated glassmorphism variables to work with #202117 background */
+  --glass-bg: rgba(32, 33, 23, 0.4);
+  --glass-border: rgba(104, 108, 73, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Updated glassmorphism background to use #202117 and #ffffff */
+    background: linear-gradient(135deg, #202117 0%, rgba(104, 108, 73, 0.1) 50%, #202117 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Updated glassmorphism utility classes for new color scheme */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-card {
+    background: rgba(32, 33, 23, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(104, 108, 73, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  }
+}
